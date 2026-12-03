@@ -1,11 +1,8 @@
-const CACHE = 'zhaoshang-v3';
+const CACHE = 'zhaoshang-v4';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon-180.png',
-  './icon-192.png',
-  './icon-512.png',
   './apple-touch-icon.png'
 ];
 
