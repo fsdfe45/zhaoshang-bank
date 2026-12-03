@@ -4,10 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
 <meta name="apple-mobile-web-app-title" content="招商银行">
 <meta name="theme-color" content="#f2f2f2">
-<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'><rect width='180' height='180' rx='36' fill='%23d32f2f'/><text x='90' y='110' font-family='Arial' font-size='80' font-weight='bold' text-anchor='middle' fill='white'>招</text></svg>">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <title>银行App</title>
 <style>
@@ -32,6 +37,9 @@ body {
   margin: 0;
   padding: 0;
   background: #f2f2f2;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
   font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
@@ -1583,8 +1591,21 @@ body {
 .mb8 { margin-bottom: 8px; }
 
 /* Responsive */
-@media (max-width: 420px) {
-  .phone { width: 100vw; height: 100vh; border-radius: 0; }
+@media (max-width: 500px) {
+  body { background: #fff; }
+  .phone {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* 添加到主屏幕(standalone)后：状态栏与安全区适配 */
+@media (display-mode: standalone) {
+  :root { --status-h: max(44px, env(safe-area-inset-top, 44px)); }
+  body { background: #fff; overflow: hidden; overscroll-behavior: none; }
 }
 
 /* Scrollbar */
