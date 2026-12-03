@@ -1,9 +1,9 @@
-const CACHE = 'zhaoshang-v4';
+const CACHE = 'zhaoshang-v5';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png?v=4'
 ];
 
 self.addEventListener('install', function (e) {
